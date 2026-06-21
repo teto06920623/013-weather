@@ -1,102 +1,31 @@
-class NewsResponse {
-  final String status;
-  final int totalResults;
-  final List<Article> articles;
-
-  NewsResponse({
-    required this.status,
-    required this.totalResults,
-    required this.articles,
-  });
-
-  factory NewsResponse.fromJson(Map<String, dynamic> json) {
-    return NewsResponse(
-      status: json['status'] ?? '',
-      totalResults: json['totalResults'] ?? 0,
-      articles: json['articles'] != null
-          ? List<Article>.from(
-              json['articles'].map((x) => Article.fromJson(x)))
-          : [],
-    );
-  }
-
-  Map<String, dynamic> toJson() {
-    return {
-      'status': status,
-      'totalResults': totalResults,
-      'articles': articles.map((x) => x.toJson()).toList(),
-    };
-  }
-}
-
-class Article {
-  final Source source;
-  final String? author;
+class Articlemodel {
   final String title;
-  final String? description;
-  final String url;
-  final String? urlToImage;
+  final String content;
+  final String source;
+  final String author;
   final String publishedAt;
-  final String? content;
+  final String? urlToImage;
+  final String? url;
 
-  Article({
-    required this.source,
-    this.author,
+  Articlemodel({
     required this.title,
-    this.description,
-    required this.url,
-    this.urlToImage,
+    required this.content,
+    required this.source,
+    required this.author,
     required this.publishedAt,
-    this.content,
+    required this.urlToImage,
+    required this.url,
   });
 
-  factory Article.fromJson(Map<String, dynamic> json) {
-    return Article(
-      source: Source.fromJson(json['source']),
-      author: json['author'], 
-      title: json['title'] ?? '',
-      description: json['description'],
-      url: json['url'] ?? '',
-      urlToImage: json['urlToImage'],
-      publishedAt: json['publishedAt'] ?? '',
-      content: json['content'],
+  factory Articlemodel.fromJson(Map<String, dynamic> json) {
+    return Articlemodel(
+      title: json['title'] ?? 'No title available',
+      content: json['content'] ?? 'No content available',
+      source: json['source']['name'] ?? 'Unknown source',
+      author: json['author'] ?? 'Unknown author',
+      publishedAt: json['publishedAt'] ?? 'No date available',
+      urlToImage: json['urlToImage'] ?? 'No image available',
+      url: json['url'] ?? 'No URL available',
     );
-  }
-
-  Map<String, dynamic> toJson() {
-    return {
-      'source': source.toJson(),
-      'author': author,
-      'title': title,
-      'description': description,
-      'url': url,
-      'urlToImage': urlToImage,
-      'publishedAt': publishedAt,
-      'content': content,
-    };
-  }
-}
-
-class Source {
-  final String? id;
-  final String name;
-
-  Source({
-    this.id,
-    required this.name,
-  });
-
-  factory Source.fromJson(Map<String, dynamic> json) {
-    return Source(
-      id: json['id'], // قد يكون null
-      name: json['name'] ?? '',
-    );
-  }
-
-  Map<String, dynamic> toJson() {
-    return {
-      'id': id,
-      'name': name,
-    };
   }
 }
